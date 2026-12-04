@@ -12,8 +12,10 @@ public class MemoryOptimizerService
         "svchost", "winlogon", "fontdrvhost", "dwm", "explorer", "sihost", "taskhostw",
         "RuntimeBroker", "SearchHost", "StartMenuExperienceHost", "ShellExperienceHost",
         "ctfmon", "audiodg", "MsMpEng", "SecurityHealthService", "PcOptimizer",
-        // Drivers AMD (Ryzen 5600G + RX 580)
-        "RadeonSoftware", "AMDRSServ", "atiesrxx", "atieclxx", "cncmd"
+        // Drivers de GPU (AMD, NVIDIA e Intel)
+        "RadeonSoftware", "AMDRSServ", "atiesrxx", "atieclxx", "cncmd",
+        "NVDisplay.Container", "nvcontainer", "NVIDIA Web Helper", "NVIDIA Share", "nvsphelper64",
+        "igfxEM", "igfxTray", "igfxHK", "igfxCUIService", "OneApp.IGCC.WinService", "ArcControl"
     };
 
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Auto)]

@@ -14,7 +14,7 @@
                 <StackPanel Grid.Column="0" Margin="0,0,16,0">
                     <TextBlock Text="Desempenho &amp; Jogos"
                                Style="{StaticResource ApplePageTitle}" />
-                    <TextBlock Text="Ajustes recomendados para desktop Ryzen + placa dedicada (RX 580)."
+                    <TextBlock Text="Ajustes recomendados para extrair o máximo desempenho do sistema e da GPU em jogos."
                                Style="{StaticResource ApplePageSubtitle}"
                                TextWrapping="Wrap" />
                 </StackPanel>

@@ -84,7 +84,7 @@
 
         <!-- Título da lista de processos -->
         <TextBlock Grid.Row="2"
-                   Text="Processos que mais consomem RAM (processos críticos do Windows e drivers AMD ficam protegidos)"
+                   Text="Processos que mais consomem RAM (processos críticos do Windows e drivers de vídeo ficam protegidos)"
                    FontSize="12"
                    FontWeight="SemiBold"
                    Foreground="#A1A1AA"

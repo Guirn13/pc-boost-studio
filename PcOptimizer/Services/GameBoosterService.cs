@@ -12,7 +12,10 @@ public class GameBoosterService
         "System", "Idle", "Registry", "smss", "csrss", "wininit", "services", "lsass",
         "svchost", "winlogon", "dwm", "explorer", "sihost", "taskhostw", "audiodg",
         "MsMpEng", "SecurityHealthService", "PcOptimizer",
+        // Drivers de GPU (AMD, NVIDIA e Intel)
         "RadeonSoftware", "AMDRSServ", "atiesrxx", "atieclxx", "cncmd",
+        "NVDisplay.Container", "nvcontainer", "NVIDIA Web Helper", "NVIDIA Share", "nvsphelper64",
+        "igfxEM", "igfxTray", "igfxHK", "igfxCUIService", "OneApp.IGCC.WinService", "ArcControl",
         "steam", "steamwebhelper", "EpicGamesLauncher", "RiotClientServices"
     };
 

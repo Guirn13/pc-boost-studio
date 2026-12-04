@@ -13,16 +13,16 @@ public class RegistryTweakManager
             {
                 Id = "disable_gamedvr",
                 Name = "Desativar Game DVR (Gravação em 2º Plano)",
-                Description = "Impede o Windows de gravar jogos em segundo plano. Ajuda a reduzir quedas de FPS e uso da RX 580.",
-                Category = "Jogos & GPU (RX 580)",
+                Description = "Impede o Windows de gravar jogos em segundo plano. Ajuda a reduzir quedas de FPS e uso excessivo da GPU.",
+                Category = "Jogos & GPU",
                 Risk = TweakRiskLevel.Safe
             },
             new()
             {
                 Id = "disable_power_throttling",
                 Name = "Desativar Power Throttling",
-                Description = "Evita que o Windows reduza o clock da CPU em processos de fundo. Ideal para desktops Ryzen 5 5600G.",
-                Category = "Desempenho & CPU (Ryzen)",
+                Description = "Evita que o Windows reduza o clock da CPU em processos de fundo. Ideal para desktops e notebooks conectados à tomada.",
+                Category = "Desempenho & CPU",
                 Risk = TweakRiskLevel.Safe
             },
             new()
@@ -46,7 +46,7 @@ public class RegistryTweakManager
                 Id = "disable_mouse_accel",
                 Name = "Desativar Aceleração do Mouse",
                 Description = "Desativa 'Aprimorar precisão do ponteiro' para mira mais consistente em jogos FPS.",
-                Category = "Jogos & GPU (RX 580)",
+                Category = "Jogos & GPU",
                 Risk = TweakRiskLevel.Safe
             },
             new()
@@ -62,7 +62,7 @@ public class RegistryTweakManager
                 Id = "mmcss_gaming_priority",
                 Name = "Prioridade de GPU e Frametime (MMCSS)",
                 Description = "Ajusta SystemResponsiveness e prioridade de GPU/CPU no agendador multimídia do Windows para melhorar os 1% Low FPS e reduzir engasgos.",
-                Category = "Jogos & GPU (RX 580)",
+                Category = "Jogos & GPU",
                 Risk = TweakRiskLevel.Safe
             },
             new()

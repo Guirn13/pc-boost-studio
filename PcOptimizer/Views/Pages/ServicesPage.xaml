@@ -19,7 +19,7 @@
             <StackPanel Grid.Column="0" Margin="0,0,16,0">
                 <TextBlock Text="Serviços Secundários"
                            Style="{StaticResource ApplePageTitle}" />
-                <TextBlock Text="Ative a chave para DESATIVAR o serviço. Serviços críticos do sistema e drivers AMD ficam protegidos fora desta lista."
+                <TextBlock Text="Ative a chave para DESATIVAR o serviço. Serviços críticos do sistema e drivers de vídeo ficam protegidos fora desta lista."
                            Style="{StaticResource ApplePageSubtitle}"
                            TextWrapping="Wrap" />
             </StackPanel>

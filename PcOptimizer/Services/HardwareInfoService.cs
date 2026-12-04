@@ -34,10 +34,13 @@ public class HardwareInfoService
                     gpus.Add(name);
             }
 
-            // Prioriza GPU dedicada (ex: RX 580) se houver mais de uma
-            var dedicated = gpus.FirstOrDefault(g => g.Contains("RX", StringComparison.OrdinalIgnoreCase)
-                                                  || g.Contains("RTX", StringComparison.OrdinalIgnoreCase)
-                                                  || g.Contains("GTX", StringComparison.OrdinalIgnoreCase));
+            // Prioriza GPU dedicada (AMD, NVIDIA ou Intel Arc) se houver mais de uma
+            var dedicated = gpus.FirstOrDefault(g => g.Contains("RTX", StringComparison.OrdinalIgnoreCase)
+                                                  || g.Contains("GTX", StringComparison.OrdinalIgnoreCase)
+                                                  || g.Contains("GeForce", StringComparison.OrdinalIgnoreCase)
+                                                  || g.Contains("Quadro", StringComparison.OrdinalIgnoreCase)
+                                                  || g.Contains("RX ", StringComparison.OrdinalIgnoreCase)
+                                                  || g.Contains("Arc", StringComparison.OrdinalIgnoreCase));
             summary.GpuName = dedicated ?? (gpus.Count > 0 ? string.Join(" / ", gpus) : "GPU Desconhecida");
         }
         catch

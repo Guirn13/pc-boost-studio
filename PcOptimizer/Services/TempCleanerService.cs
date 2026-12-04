@@ -32,7 +32,7 @@ public class TempCleanerService
             {
                 Id = "d3d_cache",
                 Name = "Cache de Shaders DirectX",
-                Description = "Cache compilado de shaders. Limpar pode resolver travamentos após atualizar drivers da RX 580.",
+                Description = "Cache compilado de shaders. Limpar pode resolver travamentos após atualizar drivers de vídeo (AMD, NVIDIA ou Intel).",
                 FolderPath = Path.Combine(localAppData, "D3DSCache"),
                 IsSelected = true
             },
