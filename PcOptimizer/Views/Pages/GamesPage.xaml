@@ -1,0 +1,326 @@
+<UserControl x:Class="PcOptimizer.Views.Pages.GamesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <!-- Cabeçalho -->
+            <Grid Margin="0,0,0,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                    <TextBlock Text="Biblioteca de Jogos"
+                               Style="{StaticResource ApplePageTitle}" />
+                    <TextBlock Text="Inicie seus jogos daqui com Boost Máximo automático (Energia, RAM, GPU dedicada e Prioridade Alta)."
+                               Style="{StaticResource ApplePageSubtitle}"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center">
+                    <ui:Button Content="Detectar Jogos"
+                               Icon="{ui:SymbolIcon ArrowSync24}"
+                               Margin="0,0,8,0"
+                               IsEnabled="{Binding IsNotBusy}"
+                               Command="{Binding DetectGamesCommand}" />
+                    <ui:Button Content="Adicionar Jogo"
+                               Icon="{ui:SymbolIcon Add24}"
+                               Appearance="Primary"
+                               Command="{Binding AddGameCommand}" />
+                </StackPanel>
+            </Grid>
+
+            <!-- Banner de Sessão com Boost Ativo -->
+            <Border Background="{StaticResource AppleBoostBannerBrush}"
+                    BorderBrush="#4D30D158"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="16,14"
+                    Margin="0,0,0,16"
+                    Visibility="{Binding HasActiveBoostSession, Converter={StaticResource BoolToVisibilityConverter}}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,16,0">
+                        <ui:SymbolIcon Symbol="Rocket24"
+                                       Foreground="#22C55E"
+                                       FontSize="22"
+                                       Margin="0,0,12,0" />
+                        <StackPanel>
+                            <TextBlock FontSize="14" FontWeight="SemiBold" Foreground="White">
+                                <Run Text="Boost Máximo Ativo • " Foreground="#22C55E" />
+                                <Run Text="{Binding ActiveBoostGameName, Mode=OneWay}" />
+                            </TextBlock>
+                            <TextBlock Text="{Binding ActiveBoostSummary}"
+                                       FontSize="12"
+                                       Foreground="#A7F3D0"
+                                       TextWrapping="Wrap"
+                                       Margin="0,2,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <ui:Button Grid.Column="1"
+                               Content="Restaurar Plano Agora"
+                               Icon="{ui:SymbolIcon ArrowUndo24}"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Center"
+                               Command="{Binding RestorePowerPlanNowCommand}" />
+                </Grid>
+            </Border>
+
+            <!-- Perfil de Boost Automático -->
+            <ui:Card Margin="0,0,0,16" Padding="16">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <ui:SymbolIcon Symbol="Flash24" Foreground="#38BDF8" Margin="0,0,8,0" VerticalAlignment="Center" />
+                        <TextBlock Text="Otimizações automáticas ao abrir um jogo"
+                                   FontSize="15"
+                                   FontWeight="SemiBold"
+                                   Foreground="White"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <UniformGrid Columns="3">
+                        <CheckBox Content="Plano Desempenho Máximo"
+                                  IsChecked="{Binding EnableUltimatePowerPlan, Mode=TwoWay}"
+                                  Foreground="#E4E4E7"
+                                  Margin="0,0,12,8" />
+                        <CheckBox Content="Liberar RAM antes de abrir"
+                                  IsChecked="{Binding OptimizeRamBeforeLaunch, Mode=TwoWay}"
+                                  Foreground="#E4E4E7"
+                                  Margin="0,0,12,8" />
+                        <CheckBox Content="Forçar GPU Dedicada"
+                                  IsChecked="{Binding ForceHighPerformanceGpu, Mode=TwoWay}"
+                                  Foreground="#E4E4E7"
+                                  Margin="0,0,0,8" />
+                        <CheckBox Content="Prioridade Alta de CPU"
+                                  IsChecked="{Binding SetHighCpuPriority, Mode=TwoWay}"
+                                  Foreground="#E4E4E7"
+                                  Margin="0,0,12,0" />
+                        <CheckBox Content="Modo Jogo do Windows"
+                                  IsChecked="{Binding EnableWindowsGameMode, Mode=TwoWay}"
+                                  Foreground="#E4E4E7"
+                                  Margin="0,0,12,0" />
+                        <CheckBox Content="Restaurar energia ao fechar"
+                                  IsChecked="{Binding RestorePowerPlanOnExit, Mode=TwoWay}"
+                                  Foreground="#E4E4E7"
+                                  Margin="0,0,0,0" />
+                    </UniformGrid>
+
+                    <Border Background="{StaticResource AppleSubSurfaceBrush}"
+                            BorderBrush="{StaticResource AppleHairlineBrush}"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="12,10"
+                            Margin="0,12,0,0">
+                        <StackPanel>
+                            <CheckBox Content="Fechar apps pesados em segundo plano ao iniciar o jogo (libera CPU e RAM)"
+                                      IsChecked="{Binding CloseHeavyBackgroundApps, Mode=TwoWay}"
+                                      Foreground="#E4E4E7"
+                                      FontSize="12" />
+                            <ui:TextBox PlaceholderText="Processos separados por vírgula: chrome, msedge, opera, brave, firefox, wallpaper32, OneDrive"
+                                        Text="{Binding HeavyAppsToClose, UpdateSourceTrigger=PropertyChanged}"
+                                        FontSize="12"
+                                        Margin="0,8,0,0"
+                                        Visibility="{Binding CloseHeavyBackgroundApps, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ui:Card>
+
+            <!-- Barra de Busca e Contador -->
+            <Grid Margin="0,0,0,14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <ui:TextBox Grid.Column="0"
+                            Width="320"
+                            HorizontalAlignment="Left"
+                            PlaceholderText="Buscar jogo por nome ou plataforma..."
+                            Icon="{ui:SymbolIcon Search24}"
+                            Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}" />
+
+                <TextBlock Grid.Column="1"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Right"
+                           FontSize="12"
+                           Foreground="#A1A1AA">
+                    <Run Text="{Binding TotalGamesCount, Mode=OneWay}" Foreground="#38BDF8" FontWeight="SemiBold" />
+                    <Run Text=" jogo(s) na biblioteca" />
+                </TextBlock>
+            </Grid>
+
+            <!-- Estado Vazio -->
+            <ui:Card Padding="32"
+                     Margin="0,6,0,0"
+                     Visibility="{Binding HasGames, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                <StackPanel HorizontalAlignment="Center">
+                    <ui:SymbolIcon Symbol="Games24"
+                                   FontSize="40"
+                                   Foreground="#71717A"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,0,0,12" />
+                    <TextBlock Text="Nenhum jogo na biblioteca ainda"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="White"
+                               HorizontalAlignment="Center" />
+                    <TextBlock Text="Clique em 'Detectar Jogos' para importar da Steam, Epic Games e Riot, ou adicione qualquer .exe manualmente."
+                               FontSize="12"
+                               Foreground="#A1A1AA"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap"
+                               MaxWidth="460"
+                               Margin="0,6,0,16" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <ui:Button Content="Detectar Jogos"
+                                   Icon="{ui:SymbolIcon ArrowSync24}"
+                                   Appearance="Primary"
+                                   Margin="0,0,10,0"
+                                   Command="{Binding DetectGamesCommand}" />
+                        <ui:Button Content="Adicionar .EXE Manualmente"
+                                   Icon="{ui:SymbolIcon Add24}"
+                                   Command="{Binding AddGameCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </ui:Card>
+
+            <!-- Lista de Jogos -->
+            <ItemsControl ItemsSource="{Binding FilteredGames}"
+                          Visibility="{Binding HasGames, Converter={StaticResource BoolToVisibilityConverter}}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <ui:Card Margin="0,0,0,10" Padding="14">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Ícone do Jogo -->
+                                <Border Grid.Column="0"
+                                        Width="48"
+                                        Height="48"
+                                        CornerRadius="10"
+                                        Background="#23232A"
+                                        BorderBrush="#32323D"
+                                        BorderThickness="1"
+                                        Margin="0,0,14,0"
+                                        VerticalAlignment="Center">
+                                    <Grid>
+                                        <Image Source="{Binding Icon}"
+                                               Width="32"
+                                               Height="32"
+                                               Stretch="Uniform"
+                                               RenderOptions.BitmapScalingMode="HighQuality"
+                                               Visibility="{Binding Icon, Converter={StaticResource NotNullToVisibilityConverter}}" />
+                                        <ui:SymbolIcon Symbol="Games24"
+                                                       FontSize="24"
+                                                       Foreground="#38BDF8"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center"
+                                                       Visibility="{Binding Icon, Converter={StaticResource NullToVisibilityConverter}}" />
+                                    </Grid>
+                                </Border>
+
+                                <!-- Informações do Jogo -->
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Name}"
+                                                   FontSize="15"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="White"
+                                                   VerticalAlignment="Center" />
+
+                                        <Border Background="#27272A"
+                                                CornerRadius="4"
+                                                Padding="6,2"
+                                                Margin="10,0,0,0"
+                                                VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Platform}"
+                                                       FontSize="10"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="#38BDF8" />
+                                        </Border>
+
+                                        <Border Background="#14532D"
+                                                CornerRadius="4"
+                                                Padding="6,2"
+                                                Margin="6,0,0,0"
+                                                VerticalAlignment="Center"
+                                                Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibilityConverter}}">
+                                            <TextBlock Text="EM EXECUÇÃO"
+                                                       FontSize="10"
+                                                       FontWeight="Bold"
+                                                       Foreground="#4ADE80" />
+                                        </Border>
+                                    </StackPanel>
+
+                                    <TextBlock Text="{Binding DisplayPath}"
+                                               FontSize="11"
+                                               Foreground="#71717A"
+                                               TextTrimming="CharacterEllipsis"
+                                               Margin="0,4,0,2" />
+
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,2,0,0">
+                                        <TextBlock Text="{Binding LastPlayedText}"
+                                                   FontSize="11"
+                                                   Foreground="#A1A1AA"
+                                                   VerticalAlignment="Center" />
+
+                                        <CheckBox Content="Sem Otim. Tela Cheia (DX11)"
+                                                  IsChecked="{Binding DisableFullscreenOptimizations, Mode=TwoWay}"
+                                                  Command="{Binding DataContext.ToggleFullscreenOptimizationsCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                  CommandParameter="{Binding}"
+                                                  FontSize="11"
+                                                  Foreground="#D4D4D8"
+                                                  Margin="16,0,0,0"
+                                                  VerticalAlignment="Center"
+                                                  ToolTip="Desativa Otimizações de Tela Cheia do Windows para este jogo (reduz input lag em DX11)"
+                                                  Visibility="{Binding HasExecutablePath, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <!-- Ações -->
+                                <StackPanel Grid.Column="2"
+                                            Orientation="Horizontal"
+                                            VerticalAlignment="Center">
+                                    <ui:Button Content="Jogar Otimizado"
+                                               Icon="{ui:SymbolIcon Play24}"
+                                               Appearance="Primary"
+                                               Margin="0,0,8,0"
+                                               Command="{Binding DataContext.LaunchGameCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                               CommandParameter="{Binding}" />
+
+                                    <ui:Button ToolTip="Abrir pasta do jogo"
+                                               Icon="{ui:SymbolIcon Folder24}"
+                                               Appearance="Transparent"
+                                               Margin="0,0,4,0"
+                                               Command="{Binding DataContext.OpenInstallFolderCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                               CommandParameter="{Binding}" />
+
+                                    <ui:Button ToolTip="Remover da biblioteca"
+                                               Icon="{ui:SymbolIcon Delete24}"
+                                               Appearance="Transparent"
+                                               Command="{Binding DataContext.RemoveGameCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                               CommandParameter="{Binding}" />
+                                </StackPanel>
+                            </Grid>
+                        </ui:Card>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

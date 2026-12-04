@@ -1,0 +1,76 @@
+<UserControl x:Class="PcOptimizer.Views.Pages.BackupPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Text="Backup &amp; Restauração"
+                       Style="{StaticResource ApplePageTitle}" />
+            <TextBlock Text="Garanta que você sempre possa voltar às configurações originais do Windows com segurança."
+                       Style="{StaticResource ApplePageSubtitle}"
+                       Margin="0,4,0,20" />
+
+            <!-- Ponto de Restauração do Windows -->
+            <ui:Card Margin="0,0,0,14" Padding="18">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="0,0,20,0" VerticalAlignment="Center">
+                        <TextBlock Text="Ponto de Restauração do Windows"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   Foreground="White" />
+                        <TextBlock Text="Cria um ponto de restauração oficial do sistema antes de aplicar mudanças mais profundas."
+                                   FontSize="12"
+                                   Foreground="#A1A1AA"
+                                   TextWrapping="Wrap"
+                                   Margin="0,4,0,0" />
+                    </StackPanel>
+
+                    <ui:Button Grid.Column="1"
+                               Content="Criar Ponto de Restauração"
+                               Icon="{ui:SymbolIcon ShieldAdd24}"
+                               Appearance="Primary"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Center"
+                               Command="{Binding CreateRestorePointCommand}" />
+                </Grid>
+            </ui:Card>
+
+            <!-- Snapshot JSON local -->
+            <ui:Card Padding="18">
+                <StackPanel>
+                    <TextBlock Text="Backup Automático do App (JSON)"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="White" />
+                    <TextBlock Text="{Binding BackupStatusText}"
+                               FontSize="13"
+                               Foreground="#38BDF8"
+                               TextWrapping="Wrap"
+                               Margin="0,6,0,4" />
+                    <TextBlock Text="{Binding BackupPath}"
+                               FontSize="11"
+                               Foreground="#71717A"
+                               FontFamily="Consolas"
+                               Margin="0,0,0,14" />
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <ui:Button Content="Restaurar Estado Original"
+                                   Icon="{ui:SymbolIcon ArrowUndo24}"
+                                   Appearance="Primary"
+                                   IsEnabled="{Binding HasBackup}"
+                                   Margin="0,0,10,0"
+                                   Command="{Binding RestoreFromBackupCommand}" />
+                        <ui:Button Content="Salvar Novo Snapshot Atual"
+                                   Icon="{ui:SymbolIcon Save24}"
+                                   Command="{Binding SaveCurrentSnapshotCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </ui:Card>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

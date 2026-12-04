@@ -1,0 +1,113 @@
+<UserControl x:Class="PcOptimizer.Views.Pages.ServicesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Cabeçalho -->
+        <Grid Grid.Row="0" Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                <TextBlock Text="Serviços Secundários"
+                           Style="{StaticResource ApplePageTitle}" />
+                <TextBlock Text="Ative a chave para DESATIVAR o serviço. Serviços críticos do sistema e drivers AMD ficam protegidos fora desta lista."
+                           Style="{StaticResource ApplePageSubtitle}"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="1"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center">
+                <ui:Button Content="Desativar Seguros"
+                           Icon="{ui:SymbolIcon CheckmarkCircle24}"
+                           Appearance="Primary"
+                           Margin="0,0,8,0"
+                           Command="{Binding DisableSafeServicesCommand}" />
+                <ui:Button Content="Atualizar"
+                           Icon="{ui:SymbolIcon ArrowClockwise24}"
+                           Command="{Binding RefreshAllCommand}" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Barra de Busca -->
+        <ui:TextBox Grid.Row="1"
+                    PlaceholderText="Buscar serviço por nome ou categoria (ex: Telemetria, Xbox, SysMain)..."
+                    Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                    Margin="0,0,0,14" />
+
+        <!-- Lista de Serviços -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding FilteredServices}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <ui:Card Margin="0,0,0,10" Padding="14">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding DisplayName}"
+                                                   FontSize="15"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="White"
+                                                   VerticalAlignment="Center" />
+
+                                        <Border Background="{Binding Risk, Converter={StaticResource RiskToBrushConverter}}"
+                                                CornerRadius="6"
+                                                Padding="8,2"
+                                                Margin="10,0,0,0"
+                                                VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Risk, Converter={StaticResource RiskToTextConverter}}"
+                                                       FontSize="10.5"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{Binding Risk, Converter={StaticResource RiskToForegroundConverter}}" />
+                                        </Border>
+                                    </StackPanel>
+
+                                    <TextBlock Text="{Binding Description}"
+                                               FontSize="12"
+                                               Foreground="#A1A1AA"
+                                               TextWrapping="Wrap"
+                                               Margin="0,4,0,6" />
+
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding ServiceName}"
+                                                   FontSize="11"
+                                                   Foreground="#71717A"
+                                                   FontFamily="Consolas" />
+                                        <TextBlock Text="  •  " FontSize="11" Foreground="#52525B" />
+                                        <TextBlock Text="{Binding StatusText}"
+                                                   FontSize="11"
+                                                   Foreground="#38BDF8" />
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                    <ui:ToggleSwitch IsChecked="{Binding IsDisabled, Mode=TwoWay}"
+                                                     IsEnabled="{Binding ExistsOnSystem}"
+                                                     OffContent="Ativo"
+                                                     OnContent="Desativado"
+                                                     Command="{Binding DataContext.ToggleServiceCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                     CommandParameter="{Binding}" />
+                                </StackPanel>
+                            </Grid>
+                        </ui:Card>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

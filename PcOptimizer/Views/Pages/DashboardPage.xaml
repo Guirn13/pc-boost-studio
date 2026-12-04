@@ -1,0 +1,152 @@
+<UserControl x:Class="PcOptimizer.Views.Pages.DashboardPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <!-- Cabeçalho -->
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                    <TextBlock Text="Visão Geral do Sistema"
+                               Style="{StaticResource ApplePageTitle}" />
+                    <TextBlock Text="Visão geral do seu hardware e status atual das otimizações."
+                               Style="{StaticResource ApplePageSubtitle}"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+
+                <ui:Button Grid.Column="1"
+                           Content="Atualizar"
+                           Icon="{ui:SymbolIcon ArrowClockwise24}"
+                           Command="{Binding RefreshCommand}"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center" />
+            </Grid>
+
+            <!-- Cards de Hardware -->
+            <UniformGrid Columns="3" Margin="0,0,0,16">
+                <ui:Card Margin="0,0,10,0" Padding="16">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <ui:SymbolIcon Symbol="DeveloperBoard24" Foreground="#38BDF8" Margin="0,0,8,0" />
+                            <TextBlock Text="PROCESSADOR" FontSize="11" FontWeight="SemiBold" Foreground="#A1A1AA" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding Hardware.CpuName}"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="White"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </ui:Card>
+
+                <ui:Card Margin="5,0,5,0" Padding="16">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <ui:SymbolIcon Symbol="Video24" Foreground="#A855F7" Margin="0,0,8,0" />
+                            <TextBlock Text="PLACA DE VÍDEO" FontSize="11" FontWeight="SemiBold" Foreground="#A1A1AA" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding Hardware.GpuName}"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="White"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </ui:Card>
+
+                <ui:Card Margin="10,0,0,0" Padding="16">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <ui:SymbolIcon Symbol="Ram20" Foreground="#22C55E" Margin="0,0,8,0" />
+                            <TextBlock Text="MEMÓRIA RAM" FontSize="11" FontWeight="SemiBold" Foreground="#A1A1AA" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <TextBlock FontSize="15" FontWeight="SemiBold" Foreground="White">
+                            <Run Text="{Binding Hardware.UsedRamGb, Mode=OneWay}" />
+                            <Run Text=" / " />
+                            <Run Text="{Binding Hardware.TotalRamGb, Mode=OneWay}" />
+                            <Run Text=" GB (" />
+                            <Run Text="{Binding Hardware.RamUsagePercent, Mode=OneWay}" />
+                            <Run Text="%)" />
+                        </TextBlock>
+                        <ProgressBar Value="{Binding Hardware.RamUsagePercent, Mode=OneWay}"
+                                     Maximum="100"
+                                     Height="6"
+                                     Margin="0,10,0,0" />
+                    </StackPanel>
+                </ui:Card>
+            </UniformGrid>
+
+            <!-- Cards de Status de Otimização -->
+            <UniformGrid Columns="3" Margin="0,0,0,20">
+                <ui:Card Margin="0,0,10,0" Padding="16">
+                    <StackPanel>
+                        <TextBlock Text="Serviços Desativados" Style="{StaticResource AppleSectionLabel}" />
+                        <TextBlock Style="{StaticResource AppleMetricValue}" Margin="0,8,0,0">
+                            <Run Text="{Binding DisabledServicesCount, Mode=OneWay}" />
+                            <Run Text=" / " Foreground="#787880" FontSize="18" FontWeight="Medium" />
+                            <Run Text="{Binding TotalServicesCount, Mode=OneWay}" Foreground="#787880" FontSize="18" FontWeight="Medium" />
+                        </TextBlock>
+                    </StackPanel>
+                </ui:Card>
+
+                <ui:Card Margin="5,0,5,0" Padding="16">
+                    <StackPanel>
+                        <TextBlock Text="Otimizações Ativas" Style="{StaticResource AppleSectionLabel}" />
+                        <TextBlock Style="{StaticResource AppleMetricValue}" Margin="0,8,0,0">
+                            <Run Text="{Binding AppliedTweaksCount, Mode=OneWay}" />
+                            <Run Text=" / " Foreground="#787880" FontSize="18" FontWeight="Medium" />
+                            <Run Text="{Binding TotalTweaksCount, Mode=OneWay}" Foreground="#787880" FontSize="18" FontWeight="Medium" />
+                        </TextBlock>
+                    </StackPanel>
+                </ui:Card>
+
+                <ui:Card Margin="10,0,0,0" Padding="16">
+                    <StackPanel>
+                        <TextBlock Text="Plano de Energia Atual" Style="{StaticResource AppleSectionLabel}" />
+                        <TextBlock Text="{Binding ActivePowerPlan}"
+                                   FontFamily="{StaticResource AppleDisplayFont}"
+                                   FontSize="17"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource AppleAccentLightBrush}"
+                                   Margin="0,12,0,0"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </ui:Card>
+            </UniformGrid>
+
+            <!-- Ação Rápida Recomendada -->
+            <ui:Card Padding="20">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="0,0,20,0" VerticalAlignment="Center">
+                        <TextBlock Text="Perfil Rápido: Modo Jogos (Seguro)"
+                                   FontSize="17"
+                                   FontWeight="SemiBold"
+                                   Foreground="White" />
+                        <TextBlock Text="Desativa apenas serviços secundários de risco baixo (telemetria, fax, mapas), desativa Game DVR/Power Throttling e ativa Alto Desempenho. Cria backup automático antes de aplicar."
+                                   FontSize="13"
+                                   Foreground="#A1A1AA"
+                                   TextWrapping="Wrap"
+                                   Margin="0,6,0,0" />
+                    </StackPanel>
+
+                    <ui:Button Grid.Column="1"
+                               Content="Aplicar Perfil Seguro"
+                               Icon="{ui:SymbolIcon Flash24}"
+                               Appearance="Primary"
+                               Padding="18,10"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Center"
+                               Command="{Binding ApplySafeGamingProfileCommand}" />
+                </Grid>
+            </ui:Card>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

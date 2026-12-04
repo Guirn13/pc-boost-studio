@@ -1,0 +1,5 @@
+{
+  "Endpoint": "https://eus.codesigning.azure.net/",
+  "CodeSigningAccountName": "SEU_NOME_DA_CONTA_TRUSTED_SIGNING",
+  "CertificateProfileName": "SEU_PERFIL_DE_CERTIFICADO"
+}

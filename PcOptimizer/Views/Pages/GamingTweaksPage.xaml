@@ -1,0 +1,224 @@
+<UserControl x:Class="PcOptimizer.Views.Pages.GamingTweaksPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <!-- Cabeçalho -->
+            <Grid Margin="0,0,0,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                    <TextBlock Text="Desempenho &amp; Jogos"
+                               Style="{StaticResource ApplePageTitle}" />
+                    <TextBlock Text="Ajustes recomendados para desktop Ryzen + placa dedicada (RX 580)."
+                               Style="{StaticResource ApplePageSubtitle}"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+
+                <ui:Button Grid.Column="1"
+                           Content="Aplicar Todos Seguros"
+                           Icon="{ui:SymbolIcon Flash24}"
+                           Appearance="Primary"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center"
+                           Command="{Binding ApplyAllSafeTweaksCommand}" />
+            </Grid>
+
+            <!-- Plano de Energia -->
+            <ui:Card Margin="0,0,0,16" Padding="16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="0,0,16,0" VerticalAlignment="Center">
+                        <TextBlock Text="Plano de Energia do Windows"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   Foreground="White" />
+                        <TextBlock FontSize="12" Foreground="#A1A1AA" Margin="0,4,0,0">
+                            <Run Text="Plano ativo agora: " />
+                            <Run Text="{Binding ActivePowerPlanName, Mode=OneWay}" Foreground="#38BDF8" FontWeight="SemiBold" />
+                        </TextBlock>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1"
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center">
+                        <ui:Button Content="Equilibrado"
+                                   Margin="0,0,8,0"
+                                   Command="{Binding SetBalancedPowerCommand}">
+                            <ui:Button.Style>
+                                <Style TargetType="{x:Type ui:Button}" BasedOn="{StaticResource {x:Type ui:Button}}">
+                                    <Setter Property="Appearance" Value="Secondary" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ActivePowerPlanKey}" Value="Balanced">
+                                            <Setter Property="Appearance" Value="Primary" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ui:Button.Style>
+                        </ui:Button>
+                        <ui:Button Content="Alto Desempenho"
+                                   Margin="0,0,8,0"
+                                   Command="{Binding SetHighPerformancePowerCommand}">
+                            <ui:Button.Style>
+                                <Style TargetType="{x:Type ui:Button}" BasedOn="{StaticResource {x:Type ui:Button}}">
+                                    <Setter Property="Appearance" Value="Secondary" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ActivePowerPlanKey}" Value="HighPerformance">
+                                            <Setter Property="Appearance" Value="Primary" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ui:Button.Style>
+                        </ui:Button>
+                        <ui:Button Content="Desempenho Máximo"
+                                   Command="{Binding SetUltimatePerformancePowerCommand}">
+                            <ui:Button.Style>
+                                <Style TargetType="{x:Type ui:Button}" BasedOn="{StaticResource {x:Type ui:Button}}">
+                                    <Setter Property="Appearance" Value="Secondary" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ActivePowerPlanKey}" Value="UltimatePerformance">
+                                            <Setter Property="Appearance" Value="Primary" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ui:Button.Style>
+                        </ui:Button>
+                    </StackPanel>
+                </Grid>
+            </ui:Card>
+
+            <!-- Rede & Ping (DNS Rápido) -->
+            <ui:Card Margin="0,0,0,16" Padding="16">
+                <StackPanel>
+                    <TextBlock Text="Rede &amp; Ping (DNS Rápido)"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="White" />
+                    <TextBlock FontSize="12" Foreground="#A1A1AA" Margin="0,4,0,0">
+                        <Run Text="DNS ativo agora: " />
+                        <Run Text="{Binding ActiveDnsName, Mode=OneWay}" Foreground="#38BDF8" FontWeight="SemiBold" />
+                    </TextBlock>
+                    <TextBlock Text="Limpe o cache DNS ou use servidores rápidos para melhorar rotas e tempo de resposta em jogos online."
+                               FontSize="12"
+                               Foreground="#A1A1AA"
+                               TextWrapping="Wrap"
+                               Margin="0,4,0,12" />
+
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center">
+                        <ui:Button Content="Limpar DNS"
+                                   Icon="{ui:SymbolIcon Broom24}"
+                                   Margin="0,0,8,0"
+                                   Command="{Binding FlushDnsCommand}" />
+                        <ui:Button Content="Cloudflare (1.1.1.1)"
+                                   Margin="0,0,8,0"
+                                   Command="{Binding SetCloudflareDnsCommand}">
+                            <ui:Button.Style>
+                                <Style TargetType="{x:Type ui:Button}" BasedOn="{StaticResource {x:Type ui:Button}}">
+                                    <Setter Property="Appearance" Value="Secondary" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ActiveDnsKey}" Value="Cloudflare">
+                                            <Setter Property="Appearance" Value="Primary" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ui:Button.Style>
+                        </ui:Button>
+                        <ui:Button Content="Google (8.8.8.8)"
+                                   Margin="0,0,8,0"
+                                   Command="{Binding SetGoogleDnsCommand}">
+                            <ui:Button.Style>
+                                <Style TargetType="{x:Type ui:Button}" BasedOn="{StaticResource {x:Type ui:Button}}">
+                                    <Setter Property="Appearance" Value="Secondary" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ActiveDnsKey}" Value="Google">
+                                            <Setter Property="Appearance" Value="Primary" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ui:Button.Style>
+                        </ui:Button>
+                        <ui:Button Content="Automático"
+                                   Command="{Binding ResetDnsAutoCommand}">
+                            <ui:Button.Style>
+                                <Style TargetType="{x:Type ui:Button}" BasedOn="{StaticResource {x:Type ui:Button}}">
+                                    <Setter Property="Appearance" Value="Secondary" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ActiveDnsKey}" Value="Auto">
+                                            <Setter Property="Appearance" Value="Primary" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ui:Button.Style>
+                        </ui:Button>
+                    </StackPanel>
+                </StackPanel>
+            </ui:Card>
+
+            <!-- Lista de Tweaks -->
+            <ItemsControl ItemsSource="{Binding Tweaks}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <ui:Card Margin="0,0,0,10" Padding="14">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding Name}"
+                                                   FontSize="15"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="White" />
+                                        <Border Background="{Binding Risk, Converter={StaticResource RiskToBrushConverter}}"
+                                                CornerRadius="6"
+                                                Padding="8,2"
+                                                Margin="10,0,0,0"
+                                                VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Risk, Converter={StaticResource RiskToTextConverter}}"
+                                                       FontSize="10.5"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{Binding Risk, Converter={StaticResource RiskToForegroundConverter}}" />
+                                        </Border>
+                                    </StackPanel>
+
+                                    <TextBlock Text="{Binding Description}"
+                                               FontSize="12"
+                                               Foreground="#A1A1AA"
+                                               TextWrapping="Wrap"
+                                               Margin="0,4,0,6" />
+
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding Category}" FontSize="11" Foreground="#71717A" />
+                                        <TextBlock Text="  •  " FontSize="11" Foreground="#52525B" />
+                                        <TextBlock Text="{Binding StatusText}" FontSize="11" Foreground="#38BDF8" />
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <ui:ToggleSwitch Grid.Column="1"
+                                                 VerticalAlignment="Center"
+                                                 IsChecked="{Binding IsApplied, Mode=TwoWay}"
+                                                 OffContent="Padrão"
+                                                 OnContent="Ativo"
+                                                 Command="{Binding DataContext.ToggleTweakCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                 CommandParameter="{Binding}" />
+                            </Grid>
+                        </ui:Card>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

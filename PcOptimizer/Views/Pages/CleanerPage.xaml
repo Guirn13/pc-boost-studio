@@ -1,0 +1,133 @@
+<UserControl x:Class="PcOptimizer.Views.Pages.CleanerPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <Grid Margin="0,0,0,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                    <TextBlock Text="Limpeza &amp; SSD"
+                               Style="{StaticResource ApplePageTitle}" />
+                    <TextBlock Text="{Binding TotalFoundText}"
+                               FontSize="13"
+                               Foreground="{StaticResource AppleAccentLightBrush}"
+                               Margin="0,4,0,0" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center">
+                    <ui:Button Content="Analisar"
+                               Icon="{ui:SymbolIcon Search24}"
+                               Margin="0,0,8,0"
+                               Command="{Binding ScanCommand}" />
+                    <ui:Button Content="Limpar Selecionados"
+                               Icon="{ui:SymbolIcon Delete24}"
+                               Appearance="Primary"
+                               Command="{Binding CleanSelectedCommand}" />
+                </StackPanel>
+            </Grid>
+
+            <!-- Card SSD (TRIM) & Hibernação -->
+            <ui:Card Margin="0,0,0,16" Padding="16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="0,0,16,0" VerticalAlignment="Center">
+                        <TextBlock Text="SSD (TRIM) &amp; Hibernação do Windows"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   Foreground="White" />
+                        <TextBlock FontSize="12" Foreground="#A1A1AA" Margin="0,4,0,0">
+                            <Run Text="Hibernação (hiberfil.sys): " />
+                            <Run Text="{Binding HibernationStatusText, Mode=OneWay}" Foreground="#38BDF8" FontWeight="SemiBold" />
+                        </TextBlock>
+                        <TextBlock Text="Desativar a hibernação em desktop libera de 6 GB a 12 GB no SSD. O comando TRIM mantém a velocidade de leitura/escrita do SSD."
+                                   FontSize="11"
+                                   Foreground="#71717A"
+                                   TextWrapping="Wrap"
+                                   Margin="0,3,0,0" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1"
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center">
+                        <ui:Button Content="Desativar Hibernação"
+                                   Icon="{ui:SymbolIcon Power24}"
+                                   Appearance="Primary"
+                                   Margin="0,0,8,0"
+                                   Visibility="{Binding IsHibernationEnabled, Converter={StaticResource BoolToVisibilityConverter}}"
+                                   Command="{Binding DisableHibernationCommand}" />
+                        <ui:Button Content="Reativar Hibernação"
+                                   Icon="{ui:SymbolIcon Power24}"
+                                   Margin="0,0,8,0"
+                                   Visibility="{Binding IsHibernationEnabled, Converter={StaticResource InverseBoolToVisibilityConverter}}"
+                                   Command="{Binding EnableHibernationCommand}" />
+                        <ui:Button Content="Otimizar SSD (TRIM)"
+                                   Icon="{ui:SymbolIcon Flash24}"
+                                   Command="{Binding OptimizeSsdTrimCommand}" />
+                    </StackPanel>
+                </Grid>
+            </ui:Card>
+
+            <ItemsControl ItemsSource="{Binding Targets}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <ui:Card Margin="0,0,0,10" Padding="14">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <CheckBox Grid.Column="0"
+                                          IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                          VerticalAlignment="Center"
+                                          Margin="0,0,14,0" />
+
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="{Binding Name}"
+                                               FontSize="15"
+                                               FontWeight="SemiBold"
+                                               Foreground="White" />
+                                    <TextBlock Text="{Binding Description}"
+                                               FontSize="12"
+                                               Foreground="#A1A1AA"
+                                               TextWrapping="Wrap"
+                                               Margin="0,3,0,4" />
+                                    <TextBlock Text="{Binding FolderPath}"
+                                               FontSize="11"
+                                               Foreground="#71717A"
+                                               FontFamily="Consolas" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                    <TextBlock Text="{Binding FormattedSize}"
+                                               FontSize="15"
+                                               FontWeight="Bold"
+                                               Foreground="White"
+                                               HorizontalAlignment="Right" />
+                                    <TextBlock FontSize="11" Foreground="#A1A1AA" HorizontalAlignment="Right">
+                                        <Run Text="{Binding FileCount, Mode=OneWay}" />
+                                        <Run Text=" arquivos" />
+                                    </TextBlock>
+                                </StackPanel>
+                            </Grid>
+                        </ui:Card>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
