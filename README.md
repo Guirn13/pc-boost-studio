@@ -115,12 +115,6 @@ O repositório inclui [`scripts/publish-and-sign.ps1`](scripts/publish-and-sign.
 
 ---
 
-## Demonstração
-
-> Em breve: capturas de tela das abas Dashboard, Biblioteca de Jogos, Memória RAM e Backup.
-
----
-
 ## Aviso
 
 Este aplicativo realiza alterações em configurações do Windows (registro, serviços, planos de energia e arquivos temporários) e requer execução como **Administrador**. Utilize a aba **Backup** antes de aplicar otimizações avançadas.
