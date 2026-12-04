@@ -12,7 +12,6 @@ public class MemoryOptimizerService
         "svchost", "winlogon", "fontdrvhost", "dwm", "explorer", "sihost", "taskhostw",
         "RuntimeBroker", "SearchHost", "StartMenuExperienceHost", "ShellExperienceHost",
         "ctfmon", "audiodg", "MsMpEng", "SecurityHealthService", "PcOptimizer",
-        // Drivers de GPU (AMD, NVIDIA e Intel)
         "RadeonSoftware", "AMDRSServ", "atiesrxx", "atieclxx", "cncmd",
         "NVDisplay.Container", "nvcontainer", "NVIDIA Web Helper", "NVIDIA Share", "nvsphelper64",
         "igfxEM", "igfxTray", "igfxHK", "igfxCUIService", "OneApp.IGCC.WinService", "ArcControl"
@@ -132,7 +131,6 @@ public class MemoryOptimizerService
                 }
                 catch
                 {
-                    // Processos protegidos pelo sistema são ignorados com segurança
                 }
                 finally
                 {
@@ -240,7 +238,6 @@ public class MemoryOptimizerService
                 }
                 catch
                 {
-                    // Ignora processos encerrados durante a leitura
                 }
                 finally
                 {

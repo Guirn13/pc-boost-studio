@@ -46,7 +46,6 @@ public partial class GamesViewModel : ObservableObject
     [ObservableProperty]
     private string _activeBoostSummary = string.Empty;
 
-    // Configurações do perfil de Boost Máximo
     [ObservableProperty]
     private bool _enableUltimatePowerPlan = true;
 

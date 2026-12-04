@@ -4,7 +4,6 @@
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel>
-            <!-- Cabeçalho -->
             <Grid Margin="0,0,0,18">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
@@ -28,7 +27,6 @@
                            Command="{Binding ApplyAllSafeTweaksCommand}" />
             </Grid>
 
-            <!-- Plano de Energia -->
             <ui:Card Margin="0,0,0,16" Padding="16">
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -96,7 +94,6 @@
                 </Grid>
             </ui:Card>
 
-            <!-- Rede & Ping (DNS Rápido) -->
             <ui:Card Margin="0,0,0,16" Padding="16">
                 <StackPanel>
                     <TextBlock Text="Rede &amp; Ping (DNS Rápido)"
@@ -165,7 +162,6 @@
                 </StackPanel>
             </ui:Card>
 
-            <!-- Lista de Tweaks -->
             <ItemsControl ItemsSource="{Binding Tweaks}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>

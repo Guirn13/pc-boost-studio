@@ -3,10 +3,6 @@
                     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
                     xmlns:helpers="clr-namespace:PcOptimizer.Helpers">
 
-    <!-- ═══════════════════════════════════════════════════════════════════
-         Apple Dark Materials & Semantic Palette
-         Translucent layers let Windows Mica breathe through for depth.
-         ═══════════════════════════════════════════════════════════════════ -->
     <SolidColorBrush x:Key="AppleSidebarBrush" Color="#B8101116" />
     <SolidColorBrush x:Key="AppleStatusBarBrush" Color="#C20D0E13" />
     <SolidColorBrush x:Key="AppleCardBrush" Color="#961B1D24" />
@@ -14,7 +10,6 @@
     <SolidColorBrush x:Key="AppleSubSurfaceBrush" Color="#7A121319" />
     <SolidColorBrush x:Key="AppleHairlineBrush" Color="#1AFFFFFF" />
 
-    <!-- Specular top catchlight border (Apple glass material edge) -->
     <LinearGradientBrush x:Key="AppleCardBorderBrush" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Color="#2BFFFFFF" Offset="0.0" />
         <GradientStop Color="#12FFFFFF" Offset="0.35" />
@@ -41,13 +36,11 @@
         <GradientStop Color="#1410B981" Offset="1.0" />
     </LinearGradientBrush>
 
-    <!-- Scroll-edge feathering mask (replaces hard 1px top divider) -->
     <LinearGradientBrush x:Key="AppleTopEdgeFadeBrush" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Color="#CC0E0F14" Offset="0.0" />
         <GradientStop Color="#000E0F14" Offset="1.0" />
     </LinearGradientBrush>
 
-    <!-- Vibrant Apple Typography Colors -->
     <SolidColorBrush x:Key="AppleTextPrimary" Color="#F5F5F7" />
     <SolidColorBrush x:Key="AppleTextSecondary" Color="#A1A1AA" />
     <SolidColorBrush x:Key="AppleTextTertiary" Color="#787880" />
@@ -56,9 +49,6 @@
     <SolidColorBrush x:Key="AppleGreenBrush" Color="#30D158" />
     <SolidColorBrush x:Key="AppleOrangeBrush" Color="#FF9F0A" />
 
-    <!-- ═══════════════════════════════════════════════════════════════════
-         Typography Hierarchy (Optical sizing via Segoe UI Variable)
-         ═══════════════════════════════════════════════════════════════════ -->
     <FontFamily x:Key="AppleDisplayFont">Segoe UI Variable Display, Segoe UI</FontFamily>
     <FontFamily x:Key="AppleTextFont">Segoe UI Variable Text, Segoe UI</FontFamily>
     <FontFamily x:Key="AppleMonoFont">Cascadia Mono, Consolas</FontFamily>
@@ -114,11 +104,6 @@
         <Setter Property="Foreground" Value="{StaticResource AppleTextTertiary}" />
     </Style>
 
-    <!-- ═══════════════════════════════════════════════════════════════════
-         Interactive Controls: Instant Pointer-Down Feedback + Glass Craft
-         ═══════════════════════════════════════════════════════════════════ -->
-
-    <!-- All WPF-UI Buttons get instant pointer-down 0.97 spring press feedback -->
     <Style TargetType="{x:Type ui:Button}" BasedOn="{StaticResource {x:Type ui:Button}}">
         <Setter Property="CornerRadius" Value="8" />
         <Setter Property="FontFamily" Value="{StaticResource AppleTextFont}" />
@@ -128,7 +113,6 @@
         <Setter Property="helpers:FluidMotion.PressScaleAmount" Value="0.97" />
     </Style>
 
-    <!-- Sidebar Navigation Button: transparent over the sliding spring pill -->
     <Style x:Key="AppleNavButtonStyle" TargetType="{x:Type ui:Button}" BasedOn="{StaticResource {x:Type ui:Button}}">
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
@@ -153,14 +137,12 @@
         </Style.Triggers>
     </Style>
 
-    <!-- Elevated Translucent Apple Glass Cards -->
     <Style TargetType="{x:Type ui:Card}" BasedOn="{StaticResource {x:Type ui:Card}}">
         <Setter Property="Background" Value="{StaticResource AppleCardBrush}" />
         <Setter Property="BorderBrush" Value="{StaticResource AppleCardBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
     </Style>
 
-    <!-- Refined Pill ProgressBar -->
     <Style TargetType="{x:Type ProgressBar}">
         <Setter Property="Background" Value="#1EFFFFFF" />
         <Setter Property="Foreground" Value="{StaticResource AppleAccentGradientBrush}" />
@@ -182,7 +164,6 @@
         </Setter>
     </Style>
 
-    <!-- Refined Input Field -->
     <Style TargetType="{x:Type ui:TextBox}" BasedOn="{StaticResource {x:Type ui:TextBox}}">
         <Setter Property="FontFamily" Value="{StaticResource AppleTextFont}" />
     </Style>

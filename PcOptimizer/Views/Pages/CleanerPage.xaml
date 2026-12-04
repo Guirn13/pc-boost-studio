@@ -34,7 +34,6 @@
                 </StackPanel>
             </Grid>
 
-            <!-- Card SSD (TRIM) & Hibernação -->
             <ui:Card Margin="0,0,0,16" Padding="16">
                 <Grid>
                     <Grid.ColumnDefinitions>

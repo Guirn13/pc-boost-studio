@@ -9,7 +9,6 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <!-- Cabeçalho -->
         <Grid Grid.Row="0" Margin="0,0,0,14">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
@@ -33,13 +32,11 @@
                        Command="{Binding LoadCommand}" />
         </Grid>
 
-        <!-- Busca -->
         <ui:TextBox Grid.Row="1"
                     PlaceholderText="Buscar programa de inicialização (ex: Discord, Steam, Spotify, OneDrive)..."
                     Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
                     Margin="0,0,0,14" />
 
-        <!-- Lista de Programas -->
         <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
             <ItemsControl ItemsSource="{Binding FilteredApps}">
                 <ItemsControl.ItemTemplate>

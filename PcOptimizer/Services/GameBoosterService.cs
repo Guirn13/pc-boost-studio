@@ -12,7 +12,6 @@ public class GameBoosterService
         "System", "Idle", "Registry", "smss", "csrss", "wininit", "services", "lsass",
         "svchost", "winlogon", "dwm", "explorer", "sihost", "taskhostw", "audiodg",
         "MsMpEng", "SecurityHealthService", "PcOptimizer",
-        // Drivers de GPU (AMD, NVIDIA e Intel)
         "RadeonSoftware", "AMDRSServ", "atiesrxx", "atieclxx", "cncmd",
         "NVDisplay.Container", "nvcontainer", "NVIDIA Web Helper", "NVIDIA Share", "nvsphelper64",
         "igfxEM", "igfxTray", "igfxHK", "igfxCUIService", "OneApp.IGCC.WinService", "ArcControl",
@@ -42,7 +41,6 @@ public class GameBoosterService
     {
         var result = new GameBoostResult();
 
-        // 1. Plano de Energia: Desempenho Máximo (fallback para Alto Desempenho)
         if (profile.EnableUltimatePowerPlan)
         {
             onProgress?.Invoke("Ativando plano de energia Desempenho Máximo...");
@@ -72,28 +70,24 @@ public class GameBoosterService
                 result.AppliedOptimizations.Add(powerRes.Item2);
         }
 
-        // 2. Garantir Modo Jogo do Windows ativo
         if (profile.EnableWindowsGameMode)
         {
             if (EnableWindowsGameMode())
                 result.AppliedOptimizations.Add("Modo Jogo do Windows");
         }
 
-        // 3. Forçar GPU Dedicada (Alto Desempenho) no Windows para o executável do jogo
         if (profile.ForceHighPerformanceGpu && !string.IsNullOrWhiteSpace(game.ExecutablePath) && File.Exists(game.ExecutablePath))
         {
             if (ForceHighPerformanceGpu(game.ExecutablePath))
                 result.AppliedOptimizations.Add("GPU Dedicada (Alto Desempenho)");
         }
 
-        // 3.5. Ajuste por jogo: Desativar Otimizações de Tela Cheia (DX11)
         if (!string.IsNullOrWhiteSpace(game.ExecutablePath) && File.Exists(game.ExecutablePath))
         {
             if (game.DisableFullscreenOptimizations && SetFullscreenOptimizationsDisabled(game.ExecutablePath, true))
                 result.AppliedOptimizations.Add("Sem Otim. Tela Cheia");
         }
 
-        // 3.8. Fechar aplicativos pesados em segundo plano (se habilitado)
         if (profile.CloseHeavyBackgroundApps && !string.IsNullOrWhiteSpace(profile.HeavyAppsToClose))
         {
             onProgress?.Invoke("Encerrando aplicativos pesados em segundo plano...");
@@ -103,7 +97,6 @@ public class GameBoosterService
                 result.AppliedOptimizations.Add($"{closedCount} app(s) pesado(s) fechado(s)");
         }
 
-        // 4. Liberar memória RAM + Standby Cache antes de abrir o jogo
         if (profile.OptimizeRamBeforeLaunch)
         {
             onProgress?.Invoke("Liberando memória RAM e cache Standby...");
@@ -114,7 +107,6 @@ public class GameBoosterService
                 : $"RAM + Standby ({trimmed} proc.)");
         }
 
-        // 5. Iniciar o jogo
         onProgress?.Invoke($"Iniciando {game.Name}...");
         var (launched, proc, error) = StartGameProcess(game);
         if (!launched)
@@ -134,7 +126,6 @@ public class GameBoosterService
                 ? Path.GetFileNameWithoutExtension(game.ExecutablePath)
                 : string.Empty);
 
-        // 6. Elevar prioridade de CPU e monitorar encerramento do jogo
         if (proc is not null && !proc.HasExited)
         {
             result.LaunchedProcessId = proc.Id;
@@ -147,7 +138,6 @@ public class GameBoosterService
         }
         else if (!string.IsNullOrWhiteSpace(expectedProcessName))
         {
-            // Jogos lançados via Steam/Epic URI: aguarda o processo real do jogo aparecer em segundo plano
             if (profile.SetHighCpuPriority)
                 result.AppliedOptimizations.Add("Prioridade CPU: Alta (aguardando jogo)");
 
@@ -178,7 +168,6 @@ public class GameBoosterService
     {
         try
         {
-            // Para jogos de launchers (Steam / Epic), prioriza o LaunchUri para manter DRM, saves em nuvem e overlay
             if (!string.IsNullOrWhiteSpace(game.LaunchUri))
             {
                 var uriPsi = new ProcessStartInfo(game.LaunchUri)
@@ -221,7 +210,6 @@ public class GameBoosterService
         Process? tracked = null;
         try
         {
-            // Aguarda até 45 segundos pelo executável do jogo iniciar via Steam/Epic
             for (int i = 0; i < 30; i++)
             {
                 await Task.Delay(1500);
@@ -265,7 +253,6 @@ public class GameBoosterService
         }
         catch
         {
-            // Processo encerrado ou sem acesso para aguardar
         }
         finally
         {
@@ -296,7 +283,6 @@ public class GameBoosterService
         }
         catch
         {
-            // Alguns jogos com anti-cheat bloqueiam alteração de prioridade; ignoramos com segurança
         }
 
         return false;
@@ -322,7 +308,6 @@ public class GameBoosterService
         try
         {
             using var key = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\DirectX\UserGpuPreferences");
-            // GpuPreference=2 => Alto Desempenho (GPU Dedicada)
             key.SetValue(exePath, "GpuPreference=2;", RegistryValueKind.String);
             return true;
         }
@@ -413,7 +398,6 @@ public class GameBoosterService
             }
             catch
             {
-                // Ignora processos já encerrados ou sem permissão
             }
             finally
             {

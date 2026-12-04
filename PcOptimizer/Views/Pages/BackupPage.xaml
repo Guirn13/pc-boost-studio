@@ -10,7 +10,6 @@
                        Style="{StaticResource ApplePageSubtitle}"
                        Margin="0,4,0,20" />
 
-            <!-- Ponto de Restauração do Windows -->
             <ui:Card Margin="0,0,0,14" Padding="18">
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -40,7 +39,6 @@
                 </Grid>
             </ui:Card>
 
-            <!-- Snapshot JSON local -->
             <ui:Card Padding="18">
                 <StackPanel>
                     <TextBlock Text="Backup Automático do App (JSON)"

@@ -34,7 +34,6 @@ public class HardwareInfoService
                     gpus.Add(name);
             }
 
-            // Prioriza GPU dedicada (AMD, NVIDIA ou Intel Arc) se houver mais de uma
             var dedicated = gpus.FirstOrDefault(g => g.Contains("RTX", StringComparison.OrdinalIgnoreCase)
                                                   || g.Contains("GTX", StringComparison.OrdinalIgnoreCase)
                                                   || g.Contains("GeForce", StringComparison.OrdinalIgnoreCase)

@@ -7,11 +7,6 @@ using System.Windows.Media.Animation;
 
 namespace PcOptimizer.Helpers;
 
-/// <summary>
-/// Interruptible, velocity-preserving spring integrator using Apple's
-/// (dampingRatio, response) parameterization synchronized to WPF's display clock
-/// (CompositionTarget.Rendering).
-/// </summary>
 public sealed class FluidSpring
 {
     private readonly Action<double> _onUpdate;
@@ -29,9 +24,6 @@ public sealed class FluidSpring
     public double Target => _target;
     public double Velocity => _velocity;
 
-    /// <param name="initialValue">Starting presentation value.</param>
-    /// <param name="dampingRatio">1.0 = critically damped (Apple default, no overshoot). &lt; 1.0 = subtle bounce.</param>
-    /// <param name="response">Approximate response time in seconds (Apple default: 0.3–0.4s).</param>
     public FluidSpring(
         double initialValue,
         Action<double> onUpdate,
@@ -49,9 +41,6 @@ public sealed class FluidSpring
 
     public static bool IsReducedMotionEnabled => !SystemParameters.ClientAreaAnimation;
 
-    /// <summary>
-    /// Immediately snaps to a value without animation (e.g. initial layout).
-    /// </summary>
     public void SnapTo(double value)
     {
         Stop();
@@ -61,10 +50,6 @@ public sealed class FluidSpring
         _onUpdate(_value);
     }
 
-    /// <summary>
-    /// Retargets the spring from its current live presentation value while
-    /// preserving velocity — never jumping or hitting a "brick wall".
-    /// </summary>
     public void AnimateTo(double target, double? initialVelocity = null)
     {
         _target = target;
@@ -102,16 +87,13 @@ public sealed class FluidSpring
         double dt = (now - _lastTimestamp) / (double)Stopwatch.Frequency;
         _lastTimestamp = now;
 
-        // Clamp dt to prevent instability after window drag or frame hitch
         if (dt <= 0) return;
         if (dt > 0.05) dt = 0.05;
 
-        // Convert Apple (dampingRatio, response) to angular frequency & damping
         double omega = 2.0 * Math.PI / _response;
         double stiffness = omega * omega;
         double damping = 2.0 * _dampingRatio * omega;
 
-        // Sub-step twice for high numerical stability on fast springs
         const int subSteps = 2;
         double h = dt / subSteps;
         for (int i = 0; i < subSteps; i++)
@@ -136,11 +118,6 @@ public sealed class FluidSpring
     }
 }
 
-/// <summary>
-/// Attached behaviors bringing Apple's Fluid Interface principles to WPF controls:
-/// - Instant pointer-down tactile press scale (0.97) with interruptible spring release
-/// - Fluid, non-blocking page transitions that respect Windows reduced-motion settings
-/// </summary>
 public static class FluidMotion
 {
     public static readonly DependencyProperty EnablePressScaleProperty =
@@ -273,10 +250,6 @@ public static class FluidMotion
         }
     }
 
-    /// <summary>
-    /// Animates a page or container into view using a critically-damped spring settle
-    /// and gentle opacity materialize, respecting reduced-motion settings.
-    /// </summary>
     public static void MaterializeElement(FrameworkElement element, double verticalOffset = 10.0)
     {
         if (FluidSpring.IsReducedMotionEnabled)

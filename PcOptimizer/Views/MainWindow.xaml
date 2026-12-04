@@ -52,7 +52,6 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!-- Barra de título Fluent com ícone oficial -->
         <ui:TitleBar Grid.Row="0"
                      Title="PC Optimizer"
                      Height="40"
@@ -65,14 +64,12 @@
             </ui:TitleBar.Icon>
         </ui:TitleBar>
 
-        <!-- Corpo principal: Sidebar Translúcida + Conteúdo Fluido -->
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="244" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <!-- Sidebar Translúcida (Apple Dark Material) -->
             <Border Grid.Column="0"
                     Background="{StaticResource AppleSidebarBrush}"
                     BorderBrush="{StaticResource AppleHairlineBrush}"
@@ -80,7 +77,6 @@
                     Padding="14,16,14,14">
                 <DockPanel LastChildFill="False">
 
-                    <!-- Identidade / Logo no topo da sidebar -->
                     <StackPanel DockPanel.Dock="Top"
                                 Orientation="Horizontal"
                                 Margin="6,0,6,18">
@@ -109,14 +105,12 @@
                         </StackPanel>
                     </StackPanel>
 
-                    <!-- Navegação com indicador spring deslizante -->
                     <StackPanel DockPanel.Dock="Top">
                         <TextBlock Text="NAVEGAÇÃO"
                                    Style="{StaticResource AppleSectionLabel}"
                                    Margin="12,0,0,8" />
 
                         <Grid x:Name="NavHost">
-                            <!-- Indicador ativo flutuante (animado via FluidSpring) -->
                             <Border x:Name="ActiveNavPill"
                                     Height="38"
                                     VerticalAlignment="Top"
@@ -190,7 +184,6 @@
                         </Grid>
                     </StackPanel>
 
-                    <!-- Indicador de Admin no rodapé da sidebar -->
                     <Border DockPanel.Dock="Bottom"
                             Background="{StaticResource AppleSubSurfaceBrush}"
                             BorderBrush="{StaticResource AppleCardBorderBrush}"
@@ -229,13 +222,11 @@
                 </DockPanel>
             </Border>
 
-            <!-- Área de Conteúdo com transição fluida e scroll-edge feathering -->
             <Grid Grid.Column="1">
                 <ContentControl x:Name="PageContentHost"
                                 Content="{Binding CurrentView}"
                                 Margin="28,20,28,18" />
 
-                <!-- Soft scroll-edge top gradient instead of hard divider -->
                 <Border Height="14"
                         VerticalAlignment="Top"
                         Background="{StaticResource AppleTopEdgeFadeBrush}"
@@ -243,7 +234,6 @@
             </Grid>
         </Grid>
 
-        <!-- Barra de Status Translúcida -->
         <Border Grid.Row="2"
                 Background="{StaticResource AppleStatusBarBrush}"
                 BorderBrush="{StaticResource AppleHairlineBrush}"

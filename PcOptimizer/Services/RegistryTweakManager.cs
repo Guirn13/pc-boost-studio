@@ -163,7 +163,6 @@ public class RegistryTweakManager
                     break;
 
                 case "disable_network_throttling":
-                    // 0xFFFFFFFF (-1 como int) desativa throttling; 10 é o padrão do Windows
                     WriteDword(Registry.LocalMachine, @"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile", "NetworkThrottlingIndex", enableOptimization ? unchecked((int)0xFFFFFFFF) : 10);
                     break;
 
@@ -243,7 +242,6 @@ public class RegistryTweakManager
         }
         catch
         {
-            // Ignora erro de leitura
         }
 
         return false;

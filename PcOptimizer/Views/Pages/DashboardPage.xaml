@@ -4,7 +4,6 @@
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel>
-            <!-- Cabeçalho -->
             <Grid Margin="0,0,0,20">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
@@ -27,7 +26,6 @@
                            VerticalAlignment="Center" />
             </Grid>
 
-            <!-- Cards de Hardware -->
             <UniformGrid Columns="3" Margin="0,0,0,16">
                 <ui:Card Margin="0,0,10,0" Padding="16">
                     <StackPanel>
@@ -79,7 +77,6 @@
                 </ui:Card>
             </UniformGrid>
 
-            <!-- Cards de Status de Otimização -->
             <UniformGrid Columns="3" Margin="0,0,0,20">
                 <ui:Card Margin="0,0,10,0" Padding="16">
                     <StackPanel>
@@ -117,7 +114,6 @@
                 </ui:Card>
             </UniformGrid>
 
-            <!-- Ação Rápida Recomendada -->
             <ui:Card Padding="20">
                 <Grid>
                     <Grid.ColumnDefinitions>

@@ -209,7 +209,6 @@ public class WindowsServiceManager
         }
         catch
         {
-            // Alguns serviços protegidos só param após reiniciar o Windows
         }
     }
 

@@ -77,7 +77,6 @@ public class GameLibraryService
         }
         catch
         {
-            // Ignora falha pontual de escrita
         }
     }
 
@@ -156,7 +155,6 @@ public class GameLibraryService
             }
             catch
             {
-                // Ignora erro ao ler libraryfolders.vdf
             }
         }
 
@@ -188,7 +186,6 @@ public class GameLibraryService
                     if (string.IsNullOrWhiteSpace(appId) || string.IsNullOrWhiteSpace(name))
                         continue;
 
-                    // Ignora Steamworks Common Redistributables e ferramentas Proton/Runtime
                     if (appId == "228980" ||
                         name.Contains("Redistributable", StringComparison.OrdinalIgnoreCase) ||
                         name.Contains("Steam Linux Runtime", StringComparison.OrdinalIgnoreCase) ||
@@ -214,7 +211,6 @@ public class GameLibraryService
                 }
                 catch
                 {
-                    // Ignora manifest corrompido
                 }
             }
         }
@@ -280,7 +276,6 @@ public class GameLibraryService
             }
             catch
             {
-                // Ignora manifest inválido
             }
         }
 
@@ -305,7 +300,6 @@ public class GameLibraryService
             }
             catch
             {
-                // Ignora erro de leitura
             }
         }
 
@@ -391,7 +385,7 @@ public class GameLibraryService
                     continue;
 
                 var info = new FileInfo(exe);
-                if (info.Length < 100 * 1024) // ignora stubs muito pequenos (< 100 KB)
+                if (info.Length < 100 * 1024)
                     continue;
 
                 int score = 0;
@@ -450,7 +444,6 @@ public class GameLibraryService
             }
             catch
             {
-                // Ignora pastas sem permissão
             }
         }
 

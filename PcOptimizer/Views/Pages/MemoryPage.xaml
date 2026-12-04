@@ -10,7 +10,6 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <!-- Cabeçalho -->
         <Grid Grid.Row="0" Margin="0,0,0,14">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
@@ -45,7 +44,6 @@
             </StackPanel>
         </Grid>
 
-        <!-- Card de Uso da RAM -->
         <ui:Card Grid.Row="1" Margin="0,0,0,14" Padding="16">
             <StackPanel>
                 <Grid Margin="0,0,0,8">
@@ -82,7 +80,6 @@
             </StackPanel>
         </ui:Card>
 
-        <!-- Título da lista de processos -->
         <TextBlock Grid.Row="2"
                    Text="Processos que mais consomem RAM (processos críticos do Windows e drivers de vídeo ficam protegidos)"
                    FontSize="12"
@@ -90,7 +87,6 @@
                    Foreground="#A1A1AA"
                    Margin="2,0,0,8" />
 
-        <!-- Lista de Processos -->
         <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
             <ItemsControl ItemsSource="{Binding TopProcesses}">
                 <ItemsControl.ItemTemplate>

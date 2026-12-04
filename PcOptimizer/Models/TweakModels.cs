@@ -27,7 +27,7 @@ public partial class ServiceTweakItem : ObservableObject
     private string _statusText = "Verificando...";
 
     [ObservableProperty]
-    private int _originalStartMode = 3; // 2=Auto, 3=Manual, 4=Disabled
+    private int _originalStartMode = 3;
 }
 
 public partial class SystemTweakItem : ObservableObject

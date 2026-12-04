@@ -12,12 +12,11 @@ public class RiskToBrushConverter : IValueConverter
     {
         if (value is TweakRiskLevel risk)
         {
-            // Apple translucent vibrant pill backgrounds (never harsh solid blocks)
             return risk switch
             {
-                TweakRiskLevel.Safe => new SolidColorBrush(Color.FromArgb(44, 48, 209, 88)),      // Apple System Green tint
-                TweakRiskLevel.Moderate => new SolidColorBrush(Color.FromArgb(46, 255, 159, 10)), // Apple System Orange tint
-                TweakRiskLevel.Advanced => new SolidColorBrush(Color.FromArgb(46, 255, 69, 58)),  // Apple System Red tint
+                TweakRiskLevel.Safe => new SolidColorBrush(Color.FromArgb(44, 48, 209, 88)),
+                TweakRiskLevel.Moderate => new SolidColorBrush(Color.FromArgb(46, 255, 159, 10)),
+                TweakRiskLevel.Advanced => new SolidColorBrush(Color.FromArgb(46, 255, 69, 58)),
                 _ => new SolidColorBrush(Color.FromArgb(40, 142, 142, 147))
             };
         }
@@ -37,9 +36,9 @@ public class RiskToForegroundConverter : IValueConverter
         {
             return risk switch
             {
-                TweakRiskLevel.Safe => new SolidColorBrush(Color.FromRgb(48, 209, 88)),       // #30D158
-                TweakRiskLevel.Moderate => new SolidColorBrush(Color.FromRgb(255, 179, 64)),  // #FFB340
-                TweakRiskLevel.Advanced => new SolidColorBrush(Color.FromRgb(255, 105, 97)),  // #FF6961
+                TweakRiskLevel.Safe => new SolidColorBrush(Color.FromRgb(48, 209, 88)),
+                TweakRiskLevel.Moderate => new SolidColorBrush(Color.FromRgb(255, 179, 64)),
+                TweakRiskLevel.Advanced => new SolidColorBrush(Color.FromRgb(255, 105, 97)),
                 _ => new SolidColorBrush(Color.FromRgb(174, 174, 178))
             };
         }

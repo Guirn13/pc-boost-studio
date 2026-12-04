@@ -68,7 +68,6 @@ public class TempCleanerService
                         }
                         catch
                         {
-                            // Ignora arquivos sem permissão
                         }
                     }
                 }
@@ -143,7 +142,6 @@ public class TempCleanerService
             }
             catch
             {
-                // Ignora subpastas protegidas
             }
         }
     }
@@ -163,7 +161,6 @@ public class TempCleanerService
         }
         catch
         {
-            // Ignora pastas em uso
         }
     }
 }

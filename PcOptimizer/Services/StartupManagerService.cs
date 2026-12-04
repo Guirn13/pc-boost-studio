@@ -32,8 +32,6 @@ public class StartupManagerService
             if (approvedKey is null)
                 return (false, $"Não foi possível abrir a chave de aprovação para {item.Name}.");
 
-            // Formato padrão do Gerenciador de Tarefas do Windows (12 bytes):
-            // Byte 0 = 0x02 (Ativado) ou 0x03 (Desativado), bytes 4..11 = FILETIME quando desativado
             var data = new byte[12];
             data[0] = enable ? (byte)0x02 : (byte)0x03;
 
@@ -97,7 +95,6 @@ public class StartupManagerService
         }
         catch
         {
-            // Ignora chaves sem acesso
         }
     }
 
@@ -108,7 +105,6 @@ public class StartupManagerService
 
         if (approvedKey.GetValue(valueName) is byte[] bytes && bytes.Length > 0)
         {
-            // No Windows, valores pares (0x02, 0x06) = Ativado; valores ímpares (0x03, 0x07) = Desativado
             return (bytes[0] % 2) == 0;
         }
 

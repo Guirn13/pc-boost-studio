@@ -9,7 +9,6 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <!-- Cabeçalho -->
         <Grid Grid.Row="0" Margin="0,0,0,14">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
@@ -39,13 +38,11 @@
             </StackPanel>
         </Grid>
 
-        <!-- Barra de Busca -->
         <ui:TextBox Grid.Row="1"
                     PlaceholderText="Buscar serviço por nome ou categoria (ex: Telemetria, Xbox, SysMain)..."
                     Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
                     Margin="0,0,0,14" />
 
-        <!-- Lista de Serviços -->
         <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
             <ItemsControl ItemsSource="{Binding FilteredServices}">
                 <ItemsControl.ItemTemplate>

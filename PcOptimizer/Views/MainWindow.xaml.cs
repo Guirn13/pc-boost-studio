@@ -19,8 +19,6 @@ public partial class MainWindow : FluentWindow
         _viewModel = new MainWindowViewModel();
         DataContext = _viewModel;
 
-        // Critically-damped Apple spring (damping 1.0, response 0.30s) for the sliding nav pill.
-        // Interruptible at any moment: rapid clicks redirect seamlessly from live presentation Y.
         _navPillSpring = new FluidSpring(
             initialValue: 0,
             onUpdate: y => NavPillTransform.Y = y,
@@ -81,7 +79,6 @@ public partial class MainWindow : FluentWindow
         if (activeButton is null)
             return;
 
-        // Ensure layout is measured before reading relative coordinates
         NavHost.UpdateLayout();
         var topLeft = activeButton.TranslatePoint(new Point(0, 0), NavHost);
 

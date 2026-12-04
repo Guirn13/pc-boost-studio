@@ -107,7 +107,6 @@ public class NetworkAndDiskService
         }
         catch
         {
-            // Ignora erro de leitura de DNS
         }
 
         return ("Unknown", "Desconhecido");
@@ -124,7 +123,6 @@ public class NetworkAndDiskService
         }
         catch
         {
-            // Ignora erro de leitura
         }
 
         long fileBytes = 0;
@@ -139,7 +137,6 @@ public class NetworkAndDiskService
         }
         catch
         {
-            // Ignora caso não consiga ler tamanho do hiberfil.sys
         }
 
         var statusText = regEnabled
